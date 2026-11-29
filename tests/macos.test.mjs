@@ -10,20 +10,20 @@ const helper = fileURLToPath(
 );
 
 test(
-  "macOS preparation is idempotent, recursive and scoped to the signed Lapis bundle",
+  "macOS preparation is idempotent, recursive and scoped to the signed Preview bundle",
   { skip: process.platform !== "darwin" },
   async () => {
     const root = await mkdtemp(path.join(os.tmpdir(), "lapis-tap-macos-"));
     try {
       const bundle = path.join(
         root,
-        "Applications with spaces/Lapis Notes.app",
+        "Applications with spaces/Lapis Notes Preview.app",
       );
       await mkdir(path.join(bundle, "Contents/MacOS"), { recursive: true });
       await copyFile("/bin/echo", path.join(bundle, "Contents/MacOS/echo"));
       await writeFile(
         path.join(bundle, "Contents/Info.plist"),
-        `<?xml version="1.0"?><plist version="1.0"><dict><key>CFBundleExecutable</key><string>echo</string><key>CFBundleIdentifier</key><string>notes.lapis.desktop</string><key>CFBundlePackageType</key><string>APPL</string><key>CFBundleVersion</key><string>1.0</string></dict></plist>`,
+        `<?xml version="1.0"?><plist version="1.0"><dict><key>CFBundleExecutable</key><string>echo</string><key>CFBundleIdentifier</key><string>com.lapismd.lapis-desktop.preview</string><key>CFBundlePackageType</key><string>APPL</string><key>CFBundleVersion</key><string>1.0</string></dict></plist>`,
       );
       execFileSync("/usr/bin/codesign", [
         "--force",
@@ -51,8 +51,14 @@ test(
         "retained",
         bundle,
       ]);
-      execFileSync("/bin/sh", [helper, bundle]);
-      execFileSync("/bin/sh", [helper, bundle]);
+      const args = [
+        helper,
+        bundle,
+        "com.lapismd.lapis-desktop.preview",
+        "Lapis Notes Preview",
+      ];
+      execFileSync("/bin/sh", args);
+      execFileSync("/bin/sh", args);
       assert.doesNotMatch(
         execFileSync("/usr/bin/xattr", ["-r", bundle], { encoding: "utf8" }),
         /com.apple.quarantine/,
@@ -90,7 +96,7 @@ test(
         "0081;00000000;LapisTest;",
         bundle,
       ]);
-      const rejected = spawnSync("/bin/sh", [helper, bundle], {
+      const rejected = spawnSync("/bin/sh", args, {
         encoding: "utf8",
       });
       assert.equal(rejected.status, 1);

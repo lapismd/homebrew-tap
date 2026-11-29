@@ -11,12 +11,12 @@ import {
   validateChannel,
   assertProgression,
 } from "./channels.mjs";
-import { renderCask, validateManifest } from "./cask.mjs";
+import { readReleaseState, updateReleaseSection } from "./releases.mjs";
 
 export async function readPublishedManifest(
   tag,
   fetcher = fetch,
-  { channel = "stable", token } = {},
+  { channel = "preview", token } = {},
 ) {
   if (channel === "cli")
     return readPublishedCliManifest(tag, fetcher, { token });
@@ -34,10 +34,7 @@ export async function readPublishedManifest(
           }
         : undefined,
     );
-  const pattern =
-    channel === "preview"
-      ? /^desktop-v20\d{2}\.\d+\.\d+-rc\.[1-9]\d*$/
-      : /^desktop-v\d+\.\d+\.\d+$/;
+  const pattern = /^desktop-v\d+\.\d+\.\d+-rc\.[1-9]\d*$/;
   if (!pattern.test(tag))
     throw new Error("An exact desktop-v<version> release is required");
   const releaseResponse = await apiFetch(
@@ -50,7 +47,7 @@ export async function readPublishedManifest(
   const release = await releaseResponse.json();
   if (
     release.draft ||
-    release.prerelease !== (channel === "preview") ||
+    !release.prerelease ||
     release.tag_name !== tag
   )
     throw new Error(
@@ -120,7 +117,7 @@ async function main() {
   const { values } = parseArgs({
     options: {
       release: { type: "string" },
-      channel: { type: "string", default: "stable" },
+      channel: { type: "string", default: "preview" },
     },
   });
   const paths = channelPaths(values.channel);
@@ -138,6 +135,9 @@ async function main() {
   await mkdir(path.dirname(paths.cask), { recursive: true });
   await writeFile(paths.cask, renderChannel(manifest, values.channel));
   await writeFile(paths.manifest, `${JSON.stringify(manifest, null, 2)}\n`);
+  const state = await readReleaseState({ [values.channel]: manifest });
+  const readme = await readFile("README.md", "utf8");
+  await writeFile("README.md", updateReleaseSection(readme, state));
   console.log(
     `Generated Lapis Notes ${manifest.version} from ${manifest.sourceCommit}`,
   );

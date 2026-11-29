@@ -3,14 +3,7 @@ import { validateCliManifest, renderFormula } from "./cli.mjs";
 import { renderCask } from "./cask.mjs";
 import { validateManifest } from "./cask.mjs";
 
-export function channelPaths(channel = "stable") {
-  if (channel === "stable")
-    return {
-      manifest: "desktop-manifest.json",
-      cask: "Casks/lapis-notes.rb",
-      repository: "lapismd/lapis-notes",
-      token: "lapis-notes",
-    };
+export function channelPaths(channel = "preview") {
   if (channel === "preview")
     return {
       manifest: "desktop-preview-manifest.json",
@@ -25,16 +18,14 @@ export function channelPaths(channel = "stable") {
       repository: "lapismd/lapis-server",
       token: "lapis",
     };
-  throw Error("Choose stable, preview or cli channel");
+  throw Error("Choose preview or cli channel");
 }
 export function validateChannel(manifest, channel) {
   if (channel === "cli") return validateCliManifest(manifest);
   validateManifest(manifest);
   if (
     manifest.repository !== channelPaths(channel).repository ||
-    (channel === "preview"
-      ? manifest.schemaVersion !== 2
-      : manifest.schemaVersion !== 1)
+    manifest.schemaVersion !== 2
   )
     throw Error("Desktop manifest belongs to a different channel");
   return manifest;

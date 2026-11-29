@@ -10,6 +10,7 @@ import {
   validateChannel,
 } from "./channels.mjs";
 import { readPublishedManifest } from "./update-cask.mjs";
+import { updateReleaseSection } from "./releases.mjs";
 
 export function githubRequest(token, fetcher = fetch) {
   if (!token) throw Error("Tap update requires a GitHub App token in GH_TOKEN");
@@ -38,7 +39,7 @@ export function githubRequest(token, fetcher = fetch) {
     return result;
   };
 }
-export async function openUpdatePR(manifest, { channel = "stable", request }) {
+export async function openUpdatePR(manifest, { channel = "preview", request }) {
   validateChannel(manifest, channel);
   const paths = channelPaths(channel);
   const files = {
@@ -58,10 +59,20 @@ export async function openUpdatePR(manifest, { channel = "stable", request }) {
   };
   const previousText = await content(paths.manifest, base, true);
   const previous = previousText ? JSON.parse(previousText) : undefined;
+  const releaseState = { [channel]: manifest };
+  for (const other of ["preview", "cli"].filter((item) => item !== channel)) {
+    const text = await content(channelPaths(other).manifest, base);
+    releaseState[other] = JSON.parse(text);
+  }
+  files["README.md"] = updateReleaseSection(
+    await content("README.md", base),
+    releaseState,
+  );
   assertProgression(previous, manifest, channel);
   if (previous && isDeepStrictEqual(previous, manifest)) {
-    if ((await content(paths.cask, base)) !== files[paths.cask])
-      throw Error("Published tap cask differs from its manifest");
+    for (const [file, expected] of Object.entries(files))
+      if ((await content(file, base)) !== expected)
+        throw Error("Published tap files differ from verified manifests");
     return { status: "already-updated" };
   }
   const branch = `homebrew/${paths.token.replace("@", "-")}-v${manifest.version}`;
@@ -140,7 +151,7 @@ export async function openUpdatePR(manifest, { channel = "stable", request }) {
 }
 async function main() {
   const { values } = parseArgs({
-    options: { channel: { type: "string", default: "stable" } },
+    options: { channel: { type: "string", default: "preview" } },
   });
   const paths = channelPaths(values.channel);
   const manifest = validateChannel(
