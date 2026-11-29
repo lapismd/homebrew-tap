@@ -17,7 +17,7 @@ import {
   previewFixture,
   linuxPreviewFixture,
 } from "../tests/preview-fixture.mjs";
-import { fixture } from "../tests/fixtures.mjs";
+import { readReleaseState, updateReleaseSection } from "./releases.mjs";
 
 function run(command, args) {
   const result = spawnSync(command, args, { stdio: "inherit" });
@@ -38,11 +38,8 @@ try {
   await writeFile(formula, renderFormula(cliFixture()));
   run("ruby", ["-c", formula]);
   if (process.env.LAPIS_TAP_BREW_CHECK === "1") run("brew", ["style", formula]);
-  for (const manifest of [fixture(), previewFixture(), linuxPreviewFixture()]) {
-    const file =
-      manifest.schemaVersion === 2
-        ? "lapis-notes@preview.rb"
-        : "lapis-notes.rb";
+  for (const manifest of [previewFixture(), linuxPreviewFixture()]) {
+    const file = "lapis-notes@preview.rb";
     const generated = path.join(root, "Casks", file);
     await writeFile(generated, renderCask(manifest));
     run("ruby", ["-c", generated]);
@@ -54,7 +51,7 @@ try {
 }
 const casks = (await readdir("Casks")).filter((file) => file.endsWith(".rb"));
 const expected = [];
-for (const channel of ["stable", "preview"]) {
+for (const channel of ["preview"]) {
   const paths = channelPaths(channel);
   let manifest;
   try {
@@ -95,3 +92,8 @@ if (cli) {
   if (process.env.LAPIS_TAP_BREW_CHECK === "1")
     run("brew", ["style", "Formula/lapis.rb"]);
 }
+
+const readme = await readFile("README.md", "utf8");
+const releaseState = await readReleaseState();
+if (updateReleaseSection(readme, releaseState) !== readme)
+  throw Error("README available releases differ from verified manifests");

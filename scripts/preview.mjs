@@ -23,8 +23,20 @@ export const previewTargets = [
   },
 ];
 export const previewIdentity = "com.lapismd.lapis-desktop.preview";
-export const previewVersion =
+const legacyPreviewVersion =
   /^(20\d{2})\.(0|[1-9]\d*)\.(0|[1-9]\d*)-rc\.([1-9]\d*)$/;
+const calendarPreviewVersion =
+  /^(20\d{2})(0[1-9]|1[0-2])\.(0|[1-9]\d*)\.0-rc\.([1-9]\d*)$/;
+
+export function isPreviewVersion(version) {
+  if (legacyPreviewVersion.test(version)) return true;
+  const match = calendarPreviewVersion.exec(version);
+  if (!match) return false;
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  return day <= new Date(Date.UTC(year, month, 0)).getUTCDate();
+}
 export function validatePreview(manifest) {
   if (
     manifest?.schemaVersion !== 2 ||
@@ -34,7 +46,7 @@ export function validatePreview(manifest) {
   )
     throw Error("Unsupported Tauri preview manifest");
   if (
-    !previewVersion.test(manifest.version) ||
+    !isPreviewVersion(manifest.version) ||
     manifest.tag !== `desktop-v${manifest.version}`
   )
     throw Error("Invalid preview version or tag");
@@ -94,10 +106,7 @@ export function renderPreview(manifest, { candidateArchive } = {}) {
   const preparation = readFileSync(
     new URL("./prepare-macos.sh", import.meta.url),
     "utf8",
-  )
-    .trimEnd()
-    .replaceAll("notes.lapis.desktop", previewIdentity)
-    .replaceAll("Lapis Notes", "Lapis Notes Preview");
+  ).trimEnd();
   const token = candidateArchive
     ? "lapis-notes-preview-candidate"
     : "lapis-notes@preview";
@@ -129,7 +138,12 @@ export function renderPreview(manifest, { candidateArchive } = {}) {
     "",
     "  postflight_steps do",
     '    run "/bin/sh",',
-    '        args: ["{{staged_path}}/.homebrew-helpers/prepare-macos.sh", "{{appdir}}/Lapis Notes Preview.app"]',
+    "        args: [",
+    '          "{{staged_path}}/.homebrew-helpers/prepare-macos.sh",',
+    '          "{{appdir}}/Lapis Notes Preview.app",',
+    `          "${previewIdentity}",`,
+    '          "Lapis Notes Preview",',
+    "        ]",
     "  end",
     "",
     "  caveats <<~EOS",
@@ -199,7 +213,12 @@ function renderPlatforms(manifest, { token, preparation, urlFor }) {
     "",
     "    postflight_steps do",
     '      run "/bin/sh",',
-    '          args: ["{{staged_path}}/.homebrew-helpers/prepare-macos.sh", "{{appdir}}/Lapis Notes Preview.app"]',
+    "          args: [",
+    '            "{{staged_path}}/.homebrew-helpers/prepare-macos.sh",',
+    '            "{{appdir}}/Lapis Notes Preview.app",',
+    `            "${previewIdentity}",`,
+    '            "Lapis Notes Preview",',
+    "          ]",
     "    end",
     "  end",
     "  on_linux do",

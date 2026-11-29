@@ -2,12 +2,10 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { test } from "node:test";
 import { readPublishedManifest } from "../scripts/update-cask.mjs";
-import { fixture } from "./fixtures.mjs";
 import { linuxPreviewFixture } from "./preview-fixture.mjs";
 
-for (const channel of ["stable", "preview"]) {
-  test(`${channel} release metadata uses scoped API authentication`, async () => {
-    const manifest = channel === "preview" ? linuxPreviewFixture() : fixture();
+test("preview release metadata uses scoped API authentication", async () => {
+    const manifest = linuxPreviewFixture();
     const bytes = Buffer.from("verified release archive");
     for (const artifact of manifest.artifacts) {
       artifact.size = bytes.length;
@@ -15,7 +13,7 @@ for (const channel of ["stable", "preview"]) {
     }
     const release = {
       draft: false,
-      prerelease: channel === "preview",
+      prerelease: true,
       tag_name: manifest.tag,
       assets: [
         { name: "desktop-manifest.json" },
@@ -52,15 +50,14 @@ for (const channel of ["stable", "preview"]) {
     };
     assert.deepEqual(
       await readPublishedManifest(manifest.tag, fetcher, {
-        channel,
+        channel: "preview",
         token: "fixture-read-token",
       }),
       manifest,
     );
     assert.equal(api.length, 3);
     assert.equal(downloads.length, manifest.artifacts.length + 1);
-  });
-}
+});
 
 test("authenticated release metadata failures remain fatal without retries", async () => {
   let calls = 0;

@@ -4,7 +4,6 @@ import { renderCask, validateManifest } from "../scripts/cask.mjs";
 import { assertProgression, compareVersions } from "../scripts/channels.mjs";
 import { readPublishedManifest } from "../scripts/update-cask.mjs";
 import { previewFixture } from "./preview-fixture.mjs";
-import { fixture } from "./fixtures.mjs";
 
 test("preview cask is macOS-only and preserves the distinct bundle and profile", () => {
   const m = previewFixture(),
@@ -63,27 +62,39 @@ test("preview manifest rejects wrong channel, target, repository, identity and h
     (m) => {
       m.artifacts[0].sha256 = "0".repeat(64);
     },
+    (m) => {
+      m.version = "202602.30.0-rc.1";
+    },
+    (m) => {
+      m.version = "202613.1.0-rc.1";
+    },
   ]) {
     const m = previewFixture();
     mutate(m);
     assert.throws(() => validateManifest(m));
   }
 });
-test("channel progression orders rc numbers numerically and rejects changed identities", () => {
-  assert.equal(compareVersions("2026.31.6-rc.10", "2026.31.6-rc.2"), 1);
-  assert.equal(compareVersions("2026.31.6", "2026.31.6-rc.10"), 1);
+test("channel progression crosses the legacy epoch and orders calendar RCs", () => {
+  assert.equal(
+    compareVersions("202611.29.0-rc.1", "2026.31.6-rc.5"),
+    1,
+  );
+  assert.equal(
+    compareVersions("202611.29.0-rc.10", "202611.29.0-rc.2"),
+    1,
+  );
   assert.doesNotThrow(() =>
     assertProgression(
-      previewFixture(),
-      previewFixture("2026.31.6-rc.2"),
+      previewFixture("2026.31.6-rc.5"),
+      previewFixture("202611.29.0-rc.1"),
       "preview",
     ),
   );
   assert.throws(
     () =>
       assertProgression(
-        previewFixture("2026.31.6-rc.2"),
-        previewFixture(),
+        previewFixture("202611.29.0-rc.1"),
+        previewFixture("2026.31.6-rc.5"),
         "preview",
       ),
     /older/,
@@ -97,14 +108,7 @@ test("channel progression orders rc numbers numerically and rejects changed iden
       ),
     /identity changed/,
   );
-  assert.throws(
-    () => assertProgression(fixture(), previewFixture(), "preview"),
-    /different channel/,
-  );
-  assert.throws(
-    () => assertProgression(undefined, previewFixture(), "stable"),
-    /different channel/,
-  );
+  assert.throws(() => assertProgression(undefined, previewFixture(), "stable"));
 });
 function upstream({
   releaseChange = () => {},
@@ -199,8 +203,8 @@ test("published preview fails closed on release, asset, source and archive disag
         channel: "preview",
       }),
     );
-  await assert.rejects(
-    readPublishedManifest(previewFixture().tag, upstream()),
-    /exact/,
+  assert.deepEqual(
+    await readPublishedManifest(previewFixture().tag, upstream()),
+    previewFixture(),
   );
 });
