@@ -3,10 +3,10 @@
 cask "lapis-notes@preview" do
   arch arm: "arm64", intel: "x64"
 
-  version "2026.31.6-rc.5"
-  sha256 arm:          "63dd4e77025e38fd3d1a284625011c4d4bf1a33fc094202e7f39cc95ef804eb2",
-         arm64_linux:  "e4451d9dedb62c6c2e09c97ce99c2ee20a96822c0143ac425c50e63d99244924",
-         x86_64_linux: "18d48100b98f5c50791859ba5f1ff612614ebc85b90158c087520d1ab40b78d2"
+  version "202611.29.0-rc.2"
+  sha256 arm:          "8c1cd1234c2b393547e72e26af534fdf9c3db8a1863361a0fa4d557071b2c800",
+         arm64_linux:  "688b3f9b27bcb6b7307c43b089c2c9703b1cbb7aa9d050d8397d315c9ef321d6",
+         x86_64_linux: "cd0f38d64a5c9dae53eae326e1b5786f83a75c7804689f0876ed19f681f0eb30"
 
   on_macos do
     url "https://github.com/lapismd/lapis-desktop/releases/download/desktop-v#{version}/Lapis-Notes-Preview-#{version}-macos-arm64.zip"
