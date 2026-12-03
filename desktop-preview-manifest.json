@@ -3,36 +3,36 @@
   "runtime": "tauri",
   "channel": "preview",
   "repository": "lapismd/lapis-desktop",
-  "version": "2026.31.6-rc.5",
-  "tag": "desktop-v2026.31.6-rc.5",
-  "sourceCommit": "4b20715fa78d83f7ef147b9943e2e0a2b485555c",
+  "version": "202611.29.0-rc.2",
+  "tag": "desktop-v202611.29.0-rc.2",
+  "sourceCommit": "90411572132c41141913468e82b09dc237bda080",
   "artifacts": [
     {
       "target": "aarch64-apple-darwin",
       "platform": "macos",
       "architecture": "arm64",
-      "file": "Lapis-Notes-Preview-2026.31.6-rc.5-macos-arm64.zip",
-      "url": "https://github.com/lapismd/lapis-desktop/releases/download/desktop-v2026.31.6-rc.5/Lapis-Notes-Preview-2026.31.6-rc.5-macos-arm64.zip",
-      "size": 100572141,
-      "sha256": "63dd4e77025e38fd3d1a284625011c4d4bf1a33fc094202e7f39cc95ef804eb2"
+      "file": "Lapis-Notes-Preview-202611.29.0-rc.2-macos-arm64.zip",
+      "url": "https://github.com/lapismd/lapis-desktop/releases/download/desktop-v202611.29.0-rc.2/Lapis-Notes-Preview-202611.29.0-rc.2-macos-arm64.zip",
+      "size": 101494877,
+      "sha256": "8c1cd1234c2b393547e72e26af534fdf9c3db8a1863361a0fa4d557071b2c800"
     },
     {
       "target": "aarch64-unknown-linux-gnu",
       "platform": "linux",
       "architecture": "arm64",
-      "file": "Lapis-Notes-Preview-2026.31.6-rc.5-linux-arm64.tar.gz",
-      "url": "https://github.com/lapismd/lapis-desktop/releases/download/desktop-v2026.31.6-rc.5/Lapis-Notes-Preview-2026.31.6-rc.5-linux-arm64.tar.gz",
-      "size": 113959124,
-      "sha256": "e4451d9dedb62c6c2e09c97ce99c2ee20a96822c0143ac425c50e63d99244924"
+      "file": "Lapis-Notes-Preview-202611.29.0-rc.2-linux-arm64.tar.gz",
+      "url": "https://github.com/lapismd/lapis-desktop/releases/download/desktop-v202611.29.0-rc.2/Lapis-Notes-Preview-202611.29.0-rc.2-linux-arm64.tar.gz",
+      "size": 115029827,
+      "sha256": "688b3f9b27bcb6b7307c43b089c2c9703b1cbb7aa9d050d8397d315c9ef321d6"
     },
     {
       "target": "x86_64-unknown-linux-gnu",
       "platform": "linux",
       "architecture": "x64",
-      "file": "Lapis-Notes-Preview-2026.31.6-rc.5-linux-x64.tar.gz",
-      "url": "https://github.com/lapismd/lapis-desktop/releases/download/desktop-v2026.31.6-rc.5/Lapis-Notes-Preview-2026.31.6-rc.5-linux-x64.tar.gz",
-      "size": 113777117,
-      "sha256": "18d48100b98f5c50791859ba5f1ff612614ebc85b90158c087520d1ab40b78d2"
+      "file": "Lapis-Notes-Preview-202611.29.0-rc.2-linux-x64.tar.gz",
+      "url": "https://github.com/lapismd/lapis-desktop/releases/download/desktop-v202611.29.0-rc.2/Lapis-Notes-Preview-202611.29.0-rc.2-linux-x64.tar.gz",
+      "size": 114748824,
+      "sha256": "cd0f38d64a5c9dae53eae326e1b5786f83a75c7804689f0876ed19f681f0eb30"
     }
   ]
 }
