@@ -3,26 +3,26 @@
 class Lapis < Formula
   desc "Command-line and MCP access to Lapis notes"
   homepage "https://github.com/lapismd/lapis-server"
-  version "2.13.0"
+  version "2.14.0"
   license "Apache-2.0"
 
   on_macos do
     depends_on arch: :arm64
 
     on_arm do
-      url "https://github.com/lapismd/lapis-server/releases/download/v2.13.0/lapis-v2.13.0-macos-arm64.tar.gz"
-      sha256 "009edb0ffde5cea642fa720112c3c5aac3e5d852c18cc90bf14f44635b031072"
+      url "https://github.com/lapismd/lapis-server/releases/download/v2.14.0/lapis-v2.14.0-macos-arm64.tar.gz"
+      sha256 "d992b82fa942652cf5a65b55767a056c9bb22844ab77a2eeff55627e48460d50"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/lapismd/lapis-server/releases/download/v2.13.0/lapis-v2.13.0-linux-arm64.tar.gz"
-      sha256 "23e14f50875d0c39675baf997273e54e848a42f93d82d447ed61b35a20d8ade8"
+      url "https://github.com/lapismd/lapis-server/releases/download/v2.14.0/lapis-v2.14.0-linux-arm64.tar.gz"
+      sha256 "4ea8b71abe5ee675b2b85472ca8a19d8829c7f77607a2992998a1ab9a0c7825d"
     end
     on_intel do
-      url "https://github.com/lapismd/lapis-server/releases/download/v2.13.0/lapis-v2.13.0-linux-x64.tar.gz"
-      sha256 "101289fa76251d0e7db40716a982847d5ffda9e7e7bb6bf8153794ede8a6eec6"
+      url "https://github.com/lapismd/lapis-server/releases/download/v2.14.0/lapis-v2.14.0-linux-x64.tar.gz"
+      sha256 "5a41f1ad6706202ad2a39034b1811c9f90a28794060c9ce66a43bc605b8d329a"
     end
   end
 
