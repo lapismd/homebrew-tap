@@ -149,8 +149,14 @@ export async function openUpdatePR(manifest, { channel = "preview", request }) {
     });
   return { status: pulls.length ? "reused" : "created", url: pull.html_url };
 }
-async function main() {
+export async function main({
+  argv = process.argv.slice(2),
+  env = process.env,
+  fetcher = fetch,
+  request,
+} = {}) {
   const { values } = parseArgs({
+    args: argv,
     options: { channel: { type: "string", default: "preview" } },
   });
   const paths = channelPaths(values.channel);
@@ -160,9 +166,10 @@ async function main() {
   );
   const verified = await readPublishedManifest(
     values.channel === "cli" ? `v${manifest.version}` : manifest.tag,
-    fetch,
+    fetcher,
     {
       channel: values.channel,
+      token: env.UPSTREAM_READ_TOKEN ?? env.GITHUB_TOKEN,
     },
   );
   if (
@@ -174,7 +181,7 @@ async function main() {
   console.log(
     await openUpdatePR(manifest, {
       channel: values.channel,
-      request: githubRequest(process.env.GH_TOKEN),
+      request: request ?? githubRequest(env.GH_TOKEN),
     }),
   );
 }
