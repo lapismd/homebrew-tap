@@ -79,3 +79,9 @@ its upstream archives remain immutable historical releases.
 16. Release guidance uses Homebrew 7's cask-scoped trust command. Trust is
     limited to `lapismd/tap/lapis-notes@preview`; installation never disables
     Homebrew's trust protections for the whole tap.
+
+17. The update-PR command MUST authenticate upstream release/tag/source reads
+    with `UPSTREAM_READ_TOKEN` (or `GITHUB_TOKEN`), independently of the tap-only
+    `GH_TOKEN` writer. It MUST NOT use the tap writer for upstream requests or
+    send either credential to public release asset downloads. Upstream 403
+    errors remain fatal; credentials do not waive identity or checksum checks.
