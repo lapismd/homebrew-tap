@@ -1,37 +1,37 @@
 {
   "schemaVersion": 1,
-  "version": "2.18.0",
-  "sourceCommit": "55f37e35235b518986c58826a39910037134365a",
+  "version": "2.19.0",
+  "sourceCommit": "0348793aeacb0e6501f6965aee8fd947241c39c2",
   "archives": [
     {
-      "version": "2.18.0",
-      "sourceCommit": "55f37e35235b518986c58826a39910037134365a",
+      "version": "2.19.0",
+      "sourceCommit": "0348793aeacb0e6501f6965aee8fd947241c39c2",
       "target": "aarch64-apple-darwin",
-      "file": "lapis-v2.18.0-macos-arm64.tar.gz",
-      "sha256": "cf81d80d8daba11236e95a7c08d9d6b22547fe1c299082ed0a8bdcd2165046dd",
-      "size": 5502653,
-      "label": "Lapis CLI 2.18.0 · macos-arm64",
-      "url": "https://github.com/lapismd/lapis-server/releases/download/v2.18.0/lapis-v2.18.0-macos-arm64.tar.gz"
+      "file": "lapis-v2.19.0-macos-arm64.tar.gz",
+      "sha256": "b42addc136d17e98d594d9bf3c3de1bf367156f97facc778e7e9e64b57500173",
+      "size": 5503769,
+      "label": "Lapis CLI 2.19.0 · macos-arm64",
+      "url": "https://github.com/lapismd/lapis-server/releases/download/v2.19.0/lapis-v2.19.0-macos-arm64.tar.gz"
     },
     {
-      "version": "2.18.0",
-      "sourceCommit": "55f37e35235b518986c58826a39910037134365a",
+      "version": "2.19.0",
+      "sourceCommit": "0348793aeacb0e6501f6965aee8fd947241c39c2",
       "target": "aarch64-unknown-linux-gnu",
-      "file": "lapis-v2.18.0-linux-arm64.tar.gz",
-      "sha256": "6353042cfb1f879a21c94b337cce79591dd9cbf4cde95e6036ad189fa9de79fc",
-      "size": 6172401,
-      "label": "Lapis CLI 2.18.0 · linux-arm64",
-      "url": "https://github.com/lapismd/lapis-server/releases/download/v2.18.0/lapis-v2.18.0-linux-arm64.tar.gz"
+      "file": "lapis-v2.19.0-linux-arm64.tar.gz",
+      "sha256": "08bac2a6200cab632cdb11fc6484ca64f96849879953bcd6e93fd082cd9ad6f7",
+      "size": 6170311,
+      "label": "Lapis CLI 2.19.0 · linux-arm64",
+      "url": "https://github.com/lapismd/lapis-server/releases/download/v2.19.0/lapis-v2.19.0-linux-arm64.tar.gz"
     },
     {
-      "version": "2.18.0",
-      "sourceCommit": "55f37e35235b518986c58826a39910037134365a",
+      "version": "2.19.0",
+      "sourceCommit": "0348793aeacb0e6501f6965aee8fd947241c39c2",
       "target": "x86_64-unknown-linux-gnu",
-      "file": "lapis-v2.18.0-linux-x64.tar.gz",
-      "sha256": "5346c9d0a39a1a4284e9c5b65e685c3cdf5c2d3c936787c3388979b6bb90bccb",
-      "size": 6303010,
-      "label": "Lapis CLI 2.18.0 · linux-x64",
-      "url": "https://github.com/lapismd/lapis-server/releases/download/v2.18.0/lapis-v2.18.0-linux-x64.tar.gz"
+      "file": "lapis-v2.19.0-linux-x64.tar.gz",
+      "sha256": "7357bec12d31259ce22bb69a107a706e09c7fdd2af07c8e5b47a1c27ebb6bc50",
+      "size": 6319488,
+      "label": "Lapis CLI 2.19.0 · linux-x64",
+      "url": "https://github.com/lapismd/lapis-server/releases/download/v2.19.0/lapis-v2.19.0-linux-x64.tar.gz"
     }
   ]
 }
