@@ -10,7 +10,7 @@ advertised.
 
 | Product | Install | Version | Upstream release |
 | --- | --- | --- | --- |
-| Lapis CLI | `brew install lapismd/tap/lapis` | `2.15.0` | [v2.15.0](https://github.com/lapismd/lapis-server/releases/tag/v2.15.0) |
+| Lapis CLI | `brew install lapismd/tap/lapis` | `2.16.0` | [v2.16.0](https://github.com/lapismd/lapis-server/releases/tag/v2.16.0) |
 | Lapis Notes Preview | `brew install --cask lapismd/tap/lapis-notes@preview` | `202611.29.0-rc.2` | [desktop-v202611.29.0-rc.2](https://github.com/lapismd/lapis-desktop/releases/tag/desktop-v202611.29.0-rc.2) |
 <!-- available-releases:end -->
 
